@@ -15,12 +15,53 @@ public class Calculator extends javax.swing.JFrame {
     String printPant = "";
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Calculator.class.getName());
+    
+    // Método para estilizar botones numéricos
+    private void estilizarBotonNumerico(javax.swing.JButton boton) {
+        boton.setBackground(new java.awt.Color(80, 80, 80));
+        boton.setForeground(new java.awt.Color(255, 255, 255));
+        boton.setFont(new java.awt.Font("Segoe UI Black", 1, 36));
+        boton.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(50, 50, 50), 2));
+        boton.setOpaque(true);
+        boton.setFocusPainted(false);
+        boton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    }
+    
+    // Método para estilizar botones de operador
+    private void estilizarBotonOperador(javax.swing.JButton boton) {
+        boton.setBackground(new java.awt.Color(255, 140, 0));
+        boton.setForeground(new java.awt.Color(255, 255, 255));
+        boton.setFont(new java.awt.Font("Segoe UI Black", 1, 36));
+        boton.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200, 100, 0), 2));
+        boton.setOpaque(true);
+        boton.setFocusPainted(false);
+        boton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    }
+    
+    // Método para estilizar botones especiales (C, =)
+    private void estilizarBotonEspecial(javax.swing.JButton boton, boolean esIgual) {
+        if (esIgual) {
+            boton.setBackground(new java.awt.Color(76, 175, 80));
+            boton.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(50, 130, 50), 2));
+        } else {
+            boton.setBackground(new java.awt.Color(244, 67, 54));
+            boton.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200, 40, 30), 2));
+        }
+        boton.setForeground(new java.awt.Color(255, 255, 255));
+        boton.setFont(new java.awt.Font("Segoe UI Black", 1, 36));
+        boton.setOpaque(true);
+        boton.setFocusPainted(false);
+        boton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    }
 
     /**
      * Creates new form Calculator
      */
     public Calculator() {
         initComponents();
+        setTitle("Calculadora WM");
+        setResizable(false);
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -53,10 +94,15 @@ public class Calculator extends javax.swing.JFrame {
         porcentaje = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        getContentPane().setBackground(new java.awt.Color(60, 60, 60));
 
-        Pantalla.setBackground(new java.awt.Color(153, 153, 0));
+        Pantalla.setBackground(new java.awt.Color(40, 40, 40));
+        Pantalla.setForeground(new java.awt.Color(255, 255, 255));
         Pantalla.setFont(new java.awt.Font("Consolas", 1, 48)); // NOI18N
         Pantalla.setOpaque(true);
+        Pantalla.setHorizontalAlignment(javax.swing.JLabel.RIGHT);
+        Pantalla.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 15, 10, 15));
+        Pantalla.setFocusable(false);
 
         siete.setBackground(new java.awt.Color(204, 204, 204));
         siete.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
@@ -184,12 +230,34 @@ public class Calculator extends javax.swing.JFrame {
         porcentaje.setOpaque(true);
         porcentaje.addActionListener(this::porcentajeActionPerformed);
 
+        // Aplicar estilos a todos los botones
+        estilizarBotonNumerico(uno);
+        estilizarBotonNumerico(dos);
+        estilizarBotonNumerico(tres);
+        estilizarBotonNumerico(cuatro);
+        estilizarBotonNumerico(cinco);
+        estilizarBotonNumerico(seis);
+        estilizarBotonNumerico(siete);
+        estilizarBotonNumerico(ocho);
+        estilizarBotonNumerico(nueve);
+        estilizarBotonNumerico(cero);
+        estilizarBotonNumerico(punto);
+        estilizarBotonNumerico(porcentaje);
+        
+        estilizarBotonOperador(suma);
+        estilizarBotonOperador(restar);
+        estilizarBotonOperador(multiplicar);
+        estilizarBotonOperador(dividir);
+        
+        estilizarBotonEspecial(borrar, false);
+        estilizarBotonEspecial(igual, true);
+        
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
+                .addContainerGap(15, 15)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -232,13 +300,13 @@ public class Calculator extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(igual, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(Pantalla, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(15, 15))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(Pantalla, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(15, 15)
+                .addComponent(Pantalla, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(borrar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -269,7 +337,7 @@ public class Calculator extends javax.swing.JFrame {
                             .addComponent(cero, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(porcentaje, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(igual, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(42, Short.MAX_VALUE))
+                .addContainerGap(15, 15))
         );
 
         pack();

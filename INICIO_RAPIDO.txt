@@ -1,0 +1,98 @@
+🧮 CALCULADORA WM - INICIO RÁPIDO
+================================================================================
+
+⚡ USAR AHORA MISMO:
+
+Windows:
+  Haz doble clic en:  run.bat
+
+Linux/macOS:
+  Abre terminal y ejecuta:  bash run.sh
+
+O directamente:
+  java -cp build/classes Calculator
+
+================================================================================
+
+📖 NECESITAS AYUDA?
+
+Lee estos archivos en orden:
+
+1. RESUMEN.txt                    ← COMIENZA AQUÍ (resumen rápido)
+2. INDICE_DOCUMENTACION.md        ← Índice de todos los documentos
+3. GUIA_USO.md                    ← Manual de usuario completo
+4. CAMBIOS_TECNICOS.md            ← Para desarrolladores
+
+================================================================================
+
+✨ NOVEDADES DE ESTA VERSIÓN:
+
+✓ Tema oscuro moderno
+✓ Botones diferenciados por color
+✓ Pantalla alineada a la derecha (profesional)
+✓ Interfaz realista y moderna
+
+================================================================================
+
+🎯 CARACTERÍSTICAS:
+
++ Suma, Resta, Multiplicación, División
++ Porcentaje y Decimales
++ Botón Limpiar (C)
++ Manejo de errores
+
+================================================================================
+
+📋 ARCHIVOS IMPORTANTES:
+
+Código:
+  src/Calculator.java              (código fuente)
+  build/classes/Calculator.class    (compilado)
+
+Documentación:
+  RESUMEN.txt                      (este archivo)
+  INDICE_DOCUMENTACION.md          (índice de docs)
+  GUIA_USO.md                      (manual)
+  CAMBIOS_TECNICOS.md              (detalles técnicos)
+  MEJORAS_REALIZADAS.md            (cambios)
+  VERIFICACION.md                  (estado)
+  RESUMEN_EJECTUVO.md              (ejecutivo)
+
+Ejecución:
+  run.bat                          (Windows)
+  run.sh                           (Linux/macOS)
+
+================================================================================
+
+¿LISTA PARA EMPEZAR?
+
+1. Ejecuta la aplicación (run.bat o java -cp build/classes Calculator)
+2. Lee GUIA_USO.md si tienes preguntas
+3. ¡Disfruta!
+
+================================================================================
+
+¿PROBLEMAS?
+
+❓ No se ejecuta:
+   - Asegúrate de tener Java instalado
+   - Compila: javac src/Calculator.java -d build/classes
+
+❓ Quiero saber más:
+   - Lee INDICE_DOCUMENTACION.md
+   - Revisa CAMBIOS_TECNICOS.md
+
+❓ Quiero modificar el código:
+   - Edita src/Calculator.java
+   - Recompila
+   - Ejecuta
+
+================================================================================
+
+Versión: 2.0 (Mejorada)
+Fecha: 19 de enero de 2026
+Estado: ✅ COMPLETADO
+
+¡Gracias por usar Calculadora WM! 🚀
+
+================================================================================

@@ -24,3 +24,10 @@ Práctica de lenguaje Java para generar una Calculadora con las operaciones bás
 
 ## Autor
 Wamerchan
+
+---
+
+**Desarrollador**: WMDev  
+**IA Assistant**: GitHub Copilot  
+**Modelo IA**: Claude Haiku 4.5  
+**Fecha**: 19 de enero de 2026
